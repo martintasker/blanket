@@ -9,7 +9,7 @@ This generates a blanket design as follows:
 First the colour palette:
 
 - for fill, we use a palette of 7 colours from white to mid-blue, where mid-blue is #44f
-- for outline, we use a dark blue #118
+- for outline, we use a dark blue #080822
 
 Then, the SVG: we draw
 
@@ -19,7 +19,7 @@ Then, the SVG: we draw
 - using dark blue for the boundary between each tile
 - using 3cm spectre edges
 - filling a grid 200cm x 150cm
-- using an edge thickness of 0.3cm
+- using an edge thickness of 0.2cm
 
 Finally, the bitmap:
 
