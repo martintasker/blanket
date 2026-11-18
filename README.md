@@ -3,8 +3,16 @@
 This generates a blanket design as follows:
 
 * ![color palette](./out/palette.svg)
+
+Orientation colouring:
+
 * ![SVG](./out/blanket-svg.svg)
 * ![4000x3000 bitmap](./out/blanket-bitmap.jpeg)
+
+Four-colouring:
+
+* ![SVG](./out/blanket-4-svg.svg)
+* ![4000x3000 bitmap](./out/blanket-4-bitmap.jpeg)
 
 First the colour palette:
 

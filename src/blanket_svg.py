@@ -14,6 +14,7 @@ WIDTH_CM = 200
 HEIGHT_CM = 150
 STROKE_CM = EDGE_MM / 10
 ITERATIONS = 4  # supertile level; big enough to cover the whole grid
+PALETTE_COLOURS = (2, 3, 5, 6)  # the four palette colours used besides white
 
 SQRT3_2 = math.sqrt(3) / 2
 
@@ -170,10 +171,88 @@ def colour_index(transform):
     return 1 + (angle % 360) // 60
 
 
-def blanket_svg():
+def adjacency(polys):
+    """For each tile, the set of tiles sharing an edge with it."""
+    key = lambda p: (round(p[0] * 100), round(p[1] * 100))
+    by_edge = {}
+    for i, poly in enumerate(polys):
+        for j in range(len(poly)):
+            edge = frozenset((key(poly[j]), key(poly[(j + 1) % len(poly)])))
+            by_edge.setdefault(edge, []).append(i)
+    neighbours = [set() for _ in polys]
+    for tiles_on_edge in by_edge.values():
+        for i in tiles_on_edge:
+            neighbours[i].update(j for j in tiles_on_edge if j != i)
+    return neighbours
+
+
+def kempe_free(i, neighbours, colour, used):
+    """Frees a colour for tile `i` by swapping a Kempe chain; returns [colour].
+
+    For colours a, b: take the a/b-coloured tiles connected to i's a-coloured
+    neighbours. If that chain doesn't reach any of i's b-coloured neighbours,
+    swapping a and b along it leaves i with no a-coloured neighbour.
+    """
+    for a in range(4):
+        for b in range(a + 1, 4):
+            starts = [j for j in neighbours[i] if colour.get(j) == a]
+            targets = {j for j in neighbours[i] if colour.get(j) == b}
+            chain, stack = set(starts), list(starts)
+            while stack:
+                for k in neighbours[stack.pop()]:
+                    if colour.get(k) in (a, b) and k not in chain:
+                        chain.add(k)
+                        stack.append(k)
+            if chain & targets:
+                continue
+            for k in chain:
+                used[colour[k]] -= 1
+                colour[k] = a + b - colour[k]
+                used[colour[k]] += 1
+            return [a]
+    raise RuntimeError(f"tile {i} needs a fifth colour")
+
+
+def four_colour(neighbours, skip):
+    """Colours every tile not in `skip` with 0-3 so no two neighbours match.
+
+    DSATUR: always colour the tile with the most distinctly-coloured
+    neighbours next, preferring the least-used colour among those free.
+    Raises if it gets stuck (it would need a fifth colour).
+    """
+    colour = {}
+    used = [0] * 4
+    todo = {i for i in range(len(neighbours)) if i not in skip}
+    while todo:
+        def saturation(i):
+            return len({colour[j] for j in neighbours[i] if j in colour})
+
+        i = max(todo, key=lambda i: (saturation(i), len(neighbours[i]), -i))
+        taken = {colour[j] for j in neighbours[i] if j in colour}
+        free = [c for c in range(4) if c not in taken]
+        if not free:
+            free = kempe_free(i, neighbours, colour, used)
+        colour[i] = min(free, key=lambda c: used[c])
+        used[colour[i]] += 1
+        todo.remove(i)
+    return colour
+
+
+def colour_tiles(polys, orientation_colours):
+    """Palette colour per tile: 0 stays white, the rest are four-coloured."""
+    white = {i for i, c in enumerate(orientation_colours) if c == 0}
+    four = four_colour(adjacency(polys), white)
+    return [0 if i in white else PALETTE_COLOURS[four[i]] for i in range(len(polys))]
+
+
+def blanket_svg(colouring):
     points, tiles = tiling(EDGE_CM)
     polys = [[apply(t, p) for p in points] for _, t in tiles]
-    colours = [colour_index(t) for _, t in tiles]
+    orientation = [colour_index(t) for _, t in tiles]
+    if colouring == "four":
+        colours = colour_tiles(polys, orientation)
+    else:
+        colours = orientation
 
     # Centre the grid on the middle of the tiling.
     xs = [x for poly in polys for x, _ in poly]
@@ -207,8 +286,25 @@ def blanket_svg():
     )
 
 
+# colouring name -> output file
+OUTPUTS = {"orientation": "blanket-svg.svg", "four": "blanket-4-svg.svg"}
+
 if __name__ == "__main__":
-    out = Path(__file__).resolve().parent.parent / "out" / "blanket-svg.svg"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(blanket_svg())
-    print(f"wrote {out}")
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "colouring",
+        nargs="?",
+        choices=[*OUTPUTS, "both"],
+        default="both",
+        help="orientation: colour by tile rotation; four: four-colour the "
+        "60-degree tiles; both (default): write both files",
+    )
+    args = parser.parse_args()
+    out_dir = Path(__file__).resolve().parent.parent / "out"
+    out_dir.mkdir(exist_ok=True)
+    for colouring in OUTPUTS if args.colouring == "both" else [args.colouring]:
+        out = out_dir / OUTPUTS[colouring]
+        out.write_text(blanket_svg(colouring))
+        print(f"wrote {out}")
