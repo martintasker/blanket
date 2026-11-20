@@ -62,3 +62,13 @@ Now:
 - each rhombus and each square (collectively, quad) are doing to be divided along each edge into $N$ regions, thus giving $N^2$ sub-rhombi / sub-squares (quadlets) respectively
 - thus the edge dimension of a quadlet is $d/N$
 - each quad has $2N-1$ diagonal rows of quadlets, with respectively $1, 2, 3 ... N - 1, N, N-1, ... 3, 2, 1$ quadlets in each row
+
+For colouring, using N=3,
+
+- use colors 2-6 of the palette above
+- gradate from 2-6 starting at the 8-node for each sub-rhombus
+- gradate from 2-6 starting at the 4-node for each axis-aligned sub-square
+- for the smaller diagonal-aligned squares
+  - for edge quadlets, colour _opposite_ to the adjacent colour of the adjacent rhombic quadlet -- ie, gradate in the opposite direction
+  - internally, interpolate colour
+- reduce the outlines -- use the same outline colour, and same stroke width, as in the Spectre tiling (and don't retain the original quad outlines)
