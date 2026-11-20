@@ -13,12 +13,13 @@ WIDTH_PX = 4000
 HEIGHT_PX = 3000
 JPEG_QUALITY = 95
 
-OUT = Path(__file__).resolve().parent.parent / "out" / "spectre"
+OUT = Path(__file__).resolve().parent.parent / "out"
 
 # SVG -> bitmap
 FILES = {
-    "blanket-svg.svg": "blanket-bitmap.jpeg",
-    "blanket-4-svg.svg": "blanket-4-bitmap.jpeg",
+    "spectre/blanket-svg.svg": "spectre/blanket-bitmap.jpeg",
+    "spectre/blanket-4-svg.svg": "spectre/blanket-4-bitmap.jpeg",
+    "diamond/blanket-svg.svg": "diamond/blanket-bitmap.jpeg",
 }
 
 
