@@ -56,3 +56,9 @@ The core motif is eight rhombi arranged so that each of their 45-degree angles m
 Thus the unit cell is $(2 + /sqrt 2) d$ high and wide.  Also the squares in the tesselation are naturally formed by gaps between the rhombi in adjacent stars.  _But_ while this produces super-squares of side $2d$, we want to consider squares of side $d$, so that there are four of them in each such gap.
 
 To fit onto a canvas whose eventual aspect ratio will be 4:3 -- 4000x3000 pixels -- we'll use 12 motifs, 4 across by 3 down.
+
+Now:
+
+- each rhombus and each square (collectively, quad) are doing to be divided along each edge into $N$ regions, thus giving $N^2$ sub-rhombi / sub-squares (quadlets) respectively
+- thus the edge dimension of a quadlet is $d/N$
+- each quad has $2N-1$ diagonal rows of quadlets, with respectively $1, 2, 3 ... N - 1, N, N-1, ... 3, 2, 1$ quadlets in each row

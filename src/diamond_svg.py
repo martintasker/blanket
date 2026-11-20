@@ -17,6 +17,8 @@ HEIGHT_CM = 150
 CELL_CM = WIDTH_CM / CELLS_ACROSS  # s
 D_CM = CELL_CM / (2 + math.sqrt(2))  # side of every rhombus and square
 STROKE_CM = 0.5
+QUADLET_STROKE_CM = 0.15
+QUADLETS_N = 3  # each quad edge is divided into this many quadlet edges
 
 FILL = "#fff"
 OUTLINE = "#000"
@@ -84,7 +86,25 @@ def tiles():
     ]
 
 
-def blanket_svg():
+def quadlet_lines(poly, n):
+    """The internal grid lines dividing a parallelogram into n x n quadlets.
+
+    poly is (p0, p1, p2, p3) going round the parallelogram; the quadlets are
+    the cells of the grid spanned by u = p1 - p0 and v = p3 - p0.
+    """
+    (x0, y0), (x1, y1), _, (x3, y3) = poly
+    ux, uy, vx, vy = x1 - x0, y1 - y0, x3 - x0, y3 - y0
+    lines = []
+    for k in range(1, n):
+        t = k / n
+        # parallel to v, offset along u; then parallel to u, offset along v
+        lines.append(((x0 + t * ux, y0 + t * uy), (x0 + t * ux + vx, y0 + t * uy + vy)))
+        lines.append(((x0 + t * vx, y0 + t * vy), (x0 + t * vx + ux, y0 + t * vy + uy)))
+    return lines
+
+
+def blanket_svg(quadlets=None):
+    """quadlets: divide each quad into this many quadlets per edge, or None."""
     polys = tiles()
     fills = [
         '  <polygon points="'
@@ -95,7 +115,19 @@ def blanket_svg():
     outline = [
         "M" + " L".join(f"{x:.3f},{y:.3f}" for x, y in poly) + "Z" for poly in polys
     ]
+    fine = ""
+    if quadlets:
+        segments = [
+            f"M{a[0]:.3f},{a[1]:.3f} L{b[0]:.3f},{b[1]:.3f}"
+            for poly in polys
+            for a, b in quadlet_lines(poly, quadlets)
+        ]
+        fine = (
+            f'\n<path fill="none" stroke="{OUTLINE}" stroke-width="{QUADLET_STROKE_CM}" '
+            f'd="{" ".join(segments)}"/>'
+        )
     # Outlines come after all fills so no tile's fill covers half of an edge.
+    # The finer quadlet lines go under the quad outlines.
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" '
         f'width="{WIDTH_CM}cm" height="{HEIGHT_CM}cm" '
@@ -103,6 +135,7 @@ def blanket_svg():
         f'<clipPath id="blanket"><rect width="{WIDTH_CM}" height="{HEIGHT_CM}"/></clipPath>\n'
         f'<g clip-path="url(#blanket)">\n'
         + "\n".join(fills)
+        + fine
         + f'\n<path fill="none" stroke="{OUTLINE}" stroke-width="{STROKE_CM}" '
         f'stroke-linejoin="round" d="{" ".join(outline)}"/>\n'
         f"</g>\n</svg>\n"
@@ -112,5 +145,5 @@ def blanket_svg():
 if __name__ == "__main__":
     out = Path(__file__).resolve().parent.parent / "out" / "diamond" / "blanket-svg.svg"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(blanket_svg())
+    out.write_text(blanket_svg(QUADLETS_N))
     print(f"wrote {out}")
