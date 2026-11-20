@@ -13,7 +13,7 @@ WIDTH_PX = 4000
 HEIGHT_PX = 3000
 JPEG_QUALITY = 95
 
-OUT = Path(__file__).resolve().parent.parent / "out"
+OUT = Path(__file__).resolve().parent.parent / "out" / "spectre"
 
 # SVG -> bitmap
 FILES = {

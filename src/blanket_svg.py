@@ -302,8 +302,8 @@ if __name__ == "__main__":
         "60-degree tiles; both (default): write both files",
     )
     args = parser.parse_args()
-    out_dir = Path(__file__).resolve().parent.parent / "out"
-    out_dir.mkdir(exist_ok=True)
+    out_dir = Path(__file__).resolve().parent.parent / "out" / "spectre"
+    out_dir.mkdir(parents=True, exist_ok=True)
     for colouring in OUTPUTS if args.colouring == "both" else [args.colouring]:
         out = out_dir / OUTPUTS[colouring]
         out.write_text(blanket_svg(colouring))

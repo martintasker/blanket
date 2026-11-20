@@ -51,7 +51,7 @@ def palette_svg():
 
 
 if __name__ == "__main__":
-    out = Path(__file__).resolve().parent.parent / "out" / "palette.svg"
-    out.parent.mkdir(exist_ok=True)
+    out = Path(__file__).resolve().parent.parent / "out" / "spectre" / "palette.svg"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(palette_svg())
     print(f"wrote {out}")
