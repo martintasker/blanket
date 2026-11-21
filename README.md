@@ -71,9 +71,8 @@ Now:
 
 For colouring, using N=3,
 
-- use colors 2-6 of the palette above
-- gradate from 2-6 starting at the 8-node for each sub-rhombus
-- gradate from 2-6 starting at the 4-node for each axis-aligned sub-square
+- gradate from palette values 0-4 starting at the 8-node for each sub-rhombus
+- gradate from 0-4 starting at the 4-node for each axis-aligned sub-square
 - for the smaller diagonal-aligned squares
   - for edge quadlets, colour _opposite_ to the adjacent colour of the adjacent rhombic quadlet -- ie, gradate in the opposite direction
   - internally, interpolate colour

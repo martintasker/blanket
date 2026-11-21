@@ -12,7 +12,7 @@ quadlets are coloured by diagonal row, from the quad's starting node.
 import math
 from pathlib import Path
 
-from palette import OUTLINE, fill_colours
+from palette import diamond_colours as palette_colours
 
 CELLS_ACROSS = 4
 CELLS_DOWN = 3
@@ -21,10 +21,13 @@ HEIGHT_CM = 150
 
 CELL_CM = WIDTH_CM / CELLS_ACROSS  # s
 D_CM = CELL_CM / (2 + math.sqrt(2))  # side of every rhombus and square
-STROKE_CM = 0.05  # one pixel of the 4000px-wide bitmap, i.e. 0.5mm
+
+# Each fill gets a hairline stroke in its own colour, to close the
+# anti-aliasing seams between adjacent tiles (it is not an outline).
+SEAM_CM = 0.03
 
 QUADLETS_N = 3  # each quad edge is divided into this many quadlet edges
-FIRST_COLOUR, LAST_COLOUR = 2, 6  # palette colours graded across the rows
+FIRST_COLOUR, LAST_COLOUR = 0, 4  # palette colours graded across the rows (all five)
 
 
 def unit(deg):
@@ -168,7 +171,7 @@ def diamond_colours(poly, n, rhombus_edges):
 
 
 def blanket_svg(n=QUADLETS_N):
-    palette = fill_colours()
+    palette = palette_colours()
     # Colour of each rhombus quadlet, by its edges, for the diamonds to oppose.
     rhombus_edges = {}
     for kind, poly in tiles(cull=False):
@@ -187,13 +190,11 @@ def blanket_svg(n=QUADLETS_N):
     fills = [
         '  <polygon points="'
         + " ".join(f"{x:.3f},{y:.3f}" for x, y in q)
-        + f'" fill="{palette[colour]}"/>'
+        + f'" fill="{palette[colour]}" stroke="{palette[colour]}" '
+        f'stroke-width="{SEAM_CM}" stroke-linejoin="round"/>'
         for colour, q in pieces
     ]
-    outline = [
-        "M" + " L".join(f"{x:.3f},{y:.3f}" for x, y in q) + "Z" for _, q in pieces
-    ]
-    # Outlines come after all fills so no tile's fill covers half of an edge.
+    # Fill only: the diamond blanket has no outline stroke.
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" '
         f'width="{WIDTH_CM}cm" height="{HEIGHT_CM}cm" '
@@ -201,9 +202,7 @@ def blanket_svg(n=QUADLETS_N):
         f'<clipPath id="blanket"><rect width="{WIDTH_CM}" height="{HEIGHT_CM}"/></clipPath>\n'
         f'<g clip-path="url(#blanket)">\n'
         + "\n".join(fills)
-        + f'\n<path fill="none" stroke="{OUTLINE}" stroke-width="{STROKE_CM}" '
-        f'stroke-linejoin="round" d="{" ".join(outline)}"/>\n'
-        f"</g>\n</svg>\n"
+        + "\n</g>\n</svg>\n"
     )
 
 
