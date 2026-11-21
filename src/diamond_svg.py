@@ -8,8 +8,9 @@ degrees between each pair of horizontally or vertically adjacent stars.
 Each rhombus and square (a "quad") is divided into N x N quadlets, and the
 quadlets are coloured by diagonal row, 0 1 2 3 4 3 2 1 0 for N = 5, with
 colour 0 at the starting corner and the opposite one: the 45-degree corners
-of a rhombus; for a square, a corner where two 135-degree rhombus corners
-meet, and the corner diagonally opposite it.
+of a rhombus; for a square, two opposite corners where 135-degree rhombus
+corners meet (for an axis-aligned square, that is its far corner and the
+4-node).
 """
 
 import math
@@ -58,7 +59,11 @@ def star(cx, cy):
 
 
 def corner_squares(px, py):
-    """The four axis-aligned squares meeting at the 4-node (px, py)."""
+    """The four axis-aligned squares meeting at the 4-node (px, py).
+
+    Each starts at the 4-node, so its far corner, where two 135-degree rhombus
+    corners meet, is at the other end of the colour-0 diagonal.
+    """
     return [
         [
             (px + sx * D_CM * a, py + sy * D_CM * b)
@@ -72,9 +77,10 @@ def corner_squares(px, py):
 def diamond_square(qx, qy, start):
     """A square at 45 degrees, centred on (qx, qy).
 
-    It has no 8-node or 4-node, so its gradient starts at the vertex nearest
-    an 8-node: "left" for a square between horizontal neighbours (the stars
-    are equally near; take the one on the left), "top" for vertical ones.
+    Its gradient starts at a vertex where two 135-degree rhombus corners meet:
+    "left" for a square between horizontal neighbours, "top" for vertical
+    ones. The opposite vertex is the same, so both ends of that diagonal are
+    colour 0.
     """
     h = D_CM / math.sqrt(2)
     left, top, right, bottom = (qx - h, qy), (qx, qy - h), (qx + h, qy), (qx, qy + h)

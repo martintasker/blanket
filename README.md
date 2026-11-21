@@ -69,11 +69,11 @@ Now:
 - thus the edge dimension of a quadlet is $d/N$
 - each quad has $2N-1$ diagonal rows of quadlets, with respectively $1, 2, 3 ... N - 1, N, N-1, ... 3, 2, 1$ quadlets in each row
 
-For colouring, using N=3,
+For colouring, we use N=5. Each quad then has 9 diagonal rows of quadlets, which we colour with palette values 0, 1, 2, 3, 4, 3, 2, 1, 0 in turn:
 
-- gradate from palette values 0-4 starting at the 8-node for each sub-rhombus
-- gradate from 0-4 starting at the 4-node for each axis-aligned sub-square
-- for the smaller diagonal-aligned squares
-  - for edge quadlets, colour _opposite_ to the adjacent colour of the adjacent rhombic quadlet -- ie, gradate in the opposite direction
-  - internally, interpolate colour
-- reduce the outlines -- use the same outline colour, and same stroke width, as in the Spectre tiling (and don't retain the original quad outlines)
+- on each rhombus, 0 is at a 45-degree corner (and so also at the opposite 45-degree corner); 4 is along the diagonal between the 135-degree corners
+- on each square, 0 is at a corner where two 135-degree rhombus corners meet (and so also at the opposite corner); 4 is along the other diagonal
+  - this applies to the axis-aligned squares and the diagonal-aligned squares alike
+  - for an axis-aligned square, the corner opposite is the 4-node
+- the same colouring rule is used throughout: there is no special treatment of any quadlets
+- there is no outline: every quadlet is a plain fill. (The SVG gives each fill a hairline stroke of its own colour, only to close anti-aliasing seams between neighbours.)
