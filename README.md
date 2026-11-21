@@ -4,17 +4,17 @@
 
 This generates a blanket design as follows:
 
-* ![color palette](./out/spectre/palette.svg)
+- ![color palette](./out/spectre/palette.svg)
 
 Orientation colouring:
 
-* ![SVG](./out/spectre/blanket-svg.svg)
-* ![4000x3000 bitmap](./out/spectre/blanket-bitmap.jpeg)
+- ![SVG](./out/spectre/blanket-svg.svg)
+- ![4000x3000 bitmap](./out/spectre/blanket-bitmap.jpeg)
 
 Four-colouring:
 
-* ![SVG](./out/spectre/blanket-4-svg.svg)
-* ![4000x3000 bitmap](./out/spectre/blanket-4-bitmap.jpeg)
+- ![SVG](./out/spectre/blanket-4-svg.svg)
+- ![4000x3000 bitmap](./out/spectre/blanket-4-bitmap.jpeg)
 
 First the colour palette:
 
@@ -40,11 +40,17 @@ Finally, the bitmap:
 
 This generates a blanket design as follows:
 
-* ![color palette](./out/diamond/palette.svg)
-* ![SVG](./out/diamond/blanket-svg.svg)
-* ![4000x3000 bitmap](./out/diamond/blanket-bitmap.jpeg)
+- ![color palette](./out/diamond/palette.svg)
+- ![SVG](./out/diamond/blanket-svg.svg)
+- ![4000x3000 bitmap](./out/diamond/blanket-bitmap.jpeg)
 
-Color palette: for the moment, use the same palette as for the Spectre tiling.
+Color palette: we'll use five colours:
+
+- 0: #ddf
+- 4: #226
+- 1, 2, 3, linear interpolations between
+
+These are all fill colours: we don't use an outline stroke.
 
 The design is based around two shapes, of equal side length $d$:
 
@@ -53,13 +59,13 @@ The design is based around two shapes, of equal side length $d$:
 
 The core motif is eight rhombi arranged so that each of their 45-degree angles meet in a single node; the edges are oriented right-left, up-down, and diagonals between. Let's call this motif a "star".
 
-Thus the unit cell is $(2 + /sqrt 2) d$ high and wide.  Also the squares in the tesselation are naturally formed by gaps between the rhombi in adjacent stars.  _But_ while this produces super-squares of side $2d$, we want to consider squares of side $d$, so that there are four of them in each such gap.
+Thus the unit cell is $(2 + \sqrt 2) d$ high and wide. Also the squares in the tesselation are naturally formed by gaps between the rhombi in adjacent stars. _But_ while this produces super-squares of side $2d$, we want to consider squares of side $d$, so that there are four of them in each such gap.
 
 To fit onto a canvas whose eventual aspect ratio will be 4:3 -- 4000x3000 pixels -- we'll use 12 motifs, 4 across by 3 down.
 
 Now:
 
-- each rhombus and each square (collectively, quad) are doing to be divided along each edge into $N$ regions, thus giving $N^2$ sub-rhombi / sub-squares (quadlets) respectively
+- each rhombus and each square (collectively, quad) are going to be divided along each edge into $N$ regions, thus giving $N^2$ sub-rhombi / sub-squares (quadlets) respectively
 - thus the edge dimension of a quadlet is $d/N$
 - each quad has $2N-1$ diagonal rows of quadlets, with respectively $1, 2, 3 ... N - 1, N, N-1, ... 3, 2, 1$ quadlets in each row
 
