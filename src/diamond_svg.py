@@ -6,7 +6,10 @@ side d: four axis-aligned ones around each grid corner, and one set at 45
 degrees between each pair of horizontally or vertically adjacent stars.
 
 Each rhombus and square (a "quad") is divided into N x N quadlets, and the
-quadlets are coloured by diagonal row, from the quad's starting node.
+quadlets are coloured by diagonal row, 0 1 2 3 4 3 2 1 0 for N = 5, with
+colour 0 at the starting corner and the opposite one: the 45-degree corners
+of a rhombus; for a square, a corner where two 135-degree rhombus corners
+meet, and the corner diagonally opposite it.
 """
 
 import math
@@ -26,8 +29,8 @@ D_CM = CELL_CM / (2 + math.sqrt(2))  # side of every rhombus and square
 # anti-aliasing seams between adjacent tiles (it is not an outline).
 SEAM_CM = 0.03
 
-QUADLETS_N = 3  # each quad edge is divided into this many quadlet edges
-FIRST_COLOUR, LAST_COLOUR = 0, 4  # palette colours graded across the rows (all five)
+QUADLETS_N = 5  # each quad edge is divided into this many quadlet edges
+LAST_COLOUR = 4  # palette colours 0 .. 4 are graded across the rows and back
 
 
 def unit(deg):
@@ -128,63 +131,19 @@ def quadlets(poly, n):
 
 
 def row_colour(row, n):
-    """Palette colour for a diagonal row: FIRST_COLOUR .. LAST_COLOUR."""
-    span = LAST_COLOUR - FIRST_COLOUR
-    return FIRST_COLOUR + round(row * span / (2 * n - 2))
+    """Palette colour for a diagonal row: 0, 1, .. LAST_COLOUR, .. 1, 0.
 
-
-def edge_key(p, q):
-    return frozenset(((round(p[0], 3), round(p[1], 3)), (round(q[0], 3), round(q[1], 3))))
-
-
-def edges(q):
-    return [edge_key(q[i], q[(i + 1) % 4]) for i in range(4)]
-
-
-def diamond_colours(poly, n, rhombus_edges):
-    """Colour per quadlet (a, b) of a diamond square.
-
-    Edge quadlets take the opposite colour (2 <-> 6, 3 <-> 5, ...) to the
-    rhombus quadlet across their outer edge. Inner quadlets are interpolated: repeatedly set to the mean of their four
-    neighbours until settled (harmonic interpolation), then rounded to a
-    palette colour.
+    Both opposite corners of a quad, at the ends of its diagonal, get colour 0.
     """
-    grid = {}
-    for a, b, q in quadlets(poly, n):
-        found = {rhombus_edges[e] for e in edges(q) if e in rhombus_edges}
-        if len(found) > 1:
-            raise RuntimeError(f"corner quadlet {a, b} borders rhombi of different colours")
-        if found:
-            grid[a, b] = FIRST_COLOUR + LAST_COLOUR - found.pop()
-    fixed = set(grid)
-    mean = sum(grid.values()) / len(grid)
-    for a in range(n):
-        for b in range(n):
-            grid.setdefault((a, b), mean)
-    for _ in range(500):
-        for a in range(n):
-            for b in range(n):
-                if (a, b) not in fixed:
-                    near = [grid[x] for x in ((a - 1, b), (a + 1, b), (a, b - 1), (a, b + 1)) if x in grid]
-                    grid[a, b] = sum(near) / len(near)
-    return {k: round(v) for k, v in grid.items()}
+    return min(row, 2 * n - 2 - row) * LAST_COLOUR // (n - 1)
 
 
 def blanket_svg(n=QUADLETS_N):
     palette = palette_colours()
-    # Colour of each rhombus quadlet, by its edges, for the diamonds to oppose.
-    rhombus_edges = {}
-    for kind, poly in tiles(cull=False):
-        if kind == "rhombus":
-            for a, b, q in quadlets(poly, n):
-                for e in edges(q):
-                    rhombus_edges[e] = row_colour(a + b, n)
-
     pieces = []
-    for kind, poly in tiles():
-        diamond = diamond_colours(poly, n, rhombus_edges) if kind == "diamond" else None
+    for _, poly in tiles():
         for a, b, q in quadlets(poly, n):
-            colour = diamond[a, b] if diamond else row_colour(a + b, n)
+            colour = row_colour(a + b, n)
             if on_canvas(q):
                 pieces.append((colour, q))
     fills = [
