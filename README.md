@@ -18,18 +18,18 @@ Four-colouring:
 
 First the colour palette:
 
-- for fill, we use a palette of 7 colours from white to mid-blue, where mid-blue is #44f
-- for outline, we use a dark blue #080822
+- for fill, we use white (colour 0) plus six pastel colours (1-6) of equal lightness and saturation, with hues stepping round the colour wheel: red, yellow, green, cyan, blue, magenta
+- for outline, we use black
 
 Then, the SVG: we draw
 
 - the Spectre aperiodic tiling
 - using colour 0 (white) for the 30-degree-aligned tiles
-- using colours 1-6 (light to mid-blue) for the 60-degree-aligned tiles
-- using dark blue for the boundary between each tile
+- using colours 1-6 (pastel hues) for the 60-degree-aligned tiles
+- using black for the boundary between each tile
 - using 3cm spectre edges
 - filling a grid 200cm x 150cm
-- using an edge thickness of 0.2cm
+- using an edge thickness of 1mm
 
 Finally, the bitmap:
 

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 src/palette.py)",
+      "Bash(python3 src/blanket_svg.py)",
+      "Bash(python3 src/blanket_svg.py *)",
+      "Bash(python3 src/blanket_bitmap.py)",
+      "Bash(python3 src/diamond_svg.py)"
+    ]
+  }
+}

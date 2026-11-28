@@ -1,10 +1,16 @@
 """Colour palette for the blanket, and a swatch SVG showing it."""
 
+import colorsys
 from pathlib import Path
 
 WHITE = (255, 255, 255)
-MID_BLUE = (0x44, 0x44, 0xFF)
-OUTLINE = "#080822"
+# Hues for colours 1-6: red, yellow, green, cyan, blue, magenta.
+HUES = (0, 60, 120, 180, 240, 300)
+PASTEL_LIGHTNESS = 0.88  # as the old blue colour 2 (#c1c1ff)
+PASTEL_SATURATION = 1.0
+# Yellow looks much lighter than the other hues at equal HSL lightness.
+YELLOW_LIGHTNESS = 0.80
+OUTLINE = "#000000"
 N_COLOURS = 7
 
 # Diamond blanket: 5 colours, linearly interpolated, fill only (no outline).
@@ -13,7 +19,7 @@ DIAMOND_DARK = (0x22, 0x22, 0x66)
 DIAMOND_N_COLOURS = 5
 
 TILE_MM = 30  # 3cm
-EDGE_MM = 2  # 2mm
+EDGE_MM = 1  # 1mm
 MARGIN_MM = 5  # blank space around the swatches
 
 
@@ -29,8 +35,21 @@ def _gradient(start, end, n):
 
 
 def fill_colours():
-    """7 colours, linearly interpolated from white (0) to mid-blue (6)."""
-    return _gradient(WHITE, MID_BLUE, N_COLOURS)
+    """7 colours: white (0), then 6 pastel hues of equal lightness/saturation."""
+    pastels = [
+        _hex(
+            tuple(
+                round(255 * v)
+                for v in colorsys.hls_to_rgb(
+                    h / 360,
+                    YELLOW_LIGHTNESS if h == 60 else PASTEL_LIGHTNESS,
+                    PASTEL_SATURATION,
+                )
+            )
+        )
+        for h in HUES
+    ]
+    return [_hex(WHITE)] + pastels
 
 
 def diamond_colours():
