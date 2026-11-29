@@ -1,15 +1,17 @@
 """Colour palette for the blanket, and a swatch SVG showing it."""
 
-import colorsys
+import math
 from pathlib import Path
 
 WHITE = (255, 255, 255)
-# Hues for colours 1-6: red, yellow, green, cyan, blue, magenta.
-HUES = (0, 60, 120, 180, 240, 300)
-PASTEL_LIGHTNESS = 0.88  # as the old blue colour 2 (#c1c1ff)
-PASTEL_SATURATION = 1.0
-# Yellow looks much lighter than the other hues at equal HSL lightness.
-YELLOW_LIGHTNESS = 0.80
+# Hue angles (OKLCH, degrees) for colours 1-6: six equal steps from yellow
+# through green and cyan to blue.
+HUES = (100, 128, 156, 184, 212, 240)
+# Equal perceptual lightness and chroma (OKLCH) gives equal-looking pastels.
+PASTEL_LIGHTNESS = 0.90
+PASTEL_CHROMA = 0.05
+# Colour 0: a paler, creamier yellow than colour 1.
+BASE_YELLOW = (0.97, 0.06, 100)  # OKLCH lightness, chroma, hue
 OUTLINE = "#000000"
 N_COLOURS = 7
 
@@ -34,22 +36,31 @@ def _gradient(start, end, n):
     ]
 
 
+def _pastel(hue, lightness=None, chroma=None):
+    """sRGB hex for an OKLCH colour of the given hue at the shared L and C."""
+    h = math.radians(hue)
+    L = PASTEL_LIGHTNESS if lightness is None else lightness
+    C = PASTEL_CHROMA if chroma is None else chroma
+    a, b = C * math.cos(h), C * math.sin(h)
+    l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+    m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+    s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3
+    lin = (
+        4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+        -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+        -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+    )
+    rgb = tuple(
+        12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055 for c in lin
+    )
+    assert all(-0.001 <= c <= 1.001 for c in rgb), (hue, rgb)  # in gamut
+    return _hex(tuple(round(255 * min(1, max(0, c))) for c in rgb))
+
+
 def fill_colours():
-    """7 colours: white (0), then 6 pastel hues of equal lightness/saturation."""
-    pastels = [
-        _hex(
-            tuple(
-                round(255 * v)
-                for v in colorsys.hls_to_rgb(
-                    h / 360,
-                    YELLOW_LIGHTNESS if h == 60 else PASTEL_LIGHTNESS,
-                    PASTEL_SATURATION,
-                )
-            )
-        )
-        for h in HUES
-    ]
-    return [_hex(WHITE)] + pastels
+    """7 colours: pale yellow (0), then 6 hues of equal lightness/chroma."""
+    L0, C0, H0 = BASE_YELLOW
+    return [_pastel(H0, L0, C0)] + [_pastel(h) for h in HUES]
 
 
 def diamond_colours():

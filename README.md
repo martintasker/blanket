@@ -8,17 +8,15 @@ This generates a blanket design as follows:
 
 Orientation colouring:
 
-- ![SVG](./out/spectre/blanket-svg.svg)
 - ![4000x3000 bitmap](./out/spectre/blanket-bitmap.jpeg)
 
 Four-colouring:
 
-- ![SVG](./out/spectre/blanket-4-svg.svg)
 - ![4000x3000 bitmap](./out/spectre/blanket-4-bitmap.jpeg)
 
 First the colour palette:
 
-- for fill, we use white (colour 0) plus six pastel colours (1-6) of equal lightness and saturation, with hues stepping round the colour wheel: red, yellow, green, cyan, blue, magenta
+- for fill, we use pale yellow (colour 0) plus six pastel colours (1-6) of equal perceptual lightness and chroma (OKLCH), with hues stepping evenly along one arc of the colour wheel: yellow, yellow-green, green, cyan-green, cyan, blue. (The warm and magenta/red hues are deliberately left out, for a more neutral look.)
 - for outline, we use black
 
 Then, the SVG: we draw
@@ -41,7 +39,6 @@ Finally, the bitmap:
 This generates a blanket design as follows:
 
 - ![color palette](./out/diamond/palette.svg)
-- ![SVG](./out/diamond/blanket-svg.svg)
 - ![4000x3000 bitmap](./out/diamond/blanket-bitmap.jpeg)
 
 Color palette: we'll use five colours:
@@ -77,3 +74,20 @@ For colouring, we use N=5. Each quad then has 9 diagonal rows of quadlets, which
   - for an axis-aligned square, the corner opposite is the 4-node
 - the same colouring rule is used throughout: there is no special treatment of any quadlets
 - there is no outline: every quadlet is a plain fill. (The SVG gives each fill a hairline stroke of its own colour, only to close anti-aliasing seams between neighbours.)
+
+## Running
+
+The bitmap step needs cairosvg (which needs the cairo library; `brew install cairo`) and Pillow. Set up once:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+Then:
+
+```sh
+.venv/bin/python src/palette.py
+.venv/bin/python src/blanket_svg.py
+.venv/bin/python src/blanket_bitmap.py
+```
