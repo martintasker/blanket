@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="20mm" viewBox="0 0 80 20">
-  <rect x="5" y="5" width="10" height="10" fill="#fef7c9"/>
-  <rect x="15" y="5" width="10" height="10" fill="#cce7c9"/>
-  <rect x="25" y="5" width="10" height="10" fill="#b9e9e6"/>
-  <rect x="35" y="5" width="10" height="10" fill="#c1e3fd"/>
-  <rect x="45" y="5" width="10" height="10" fill="#ddd9fe"/>
-  <rect x="55" y="5" width="10" height="10" fill="#f6d2e9"/>
-  <rect x="65" y="5" width="10" height="10" fill="#fed2cb"/>
-<g fill="none" stroke="#000000" stroke-width="0.5">
+  <rect x="5" y="5" width="10" height="10" fill="#fcf1aa"/>
+  <rect x="15" y="5" width="10" height="10" fill="#bde0b8"/>
+  <rect x="25" y="5" width="10" height="10" fill="#a2e2de"/>
+  <rect x="35" y="5" width="10" height="10" fill="#afdbfc"/>
+  <rect x="45" y="5" width="10" height="10" fill="#d3cefd"/>
+  <rect x="55" y="5" width="10" height="10" fill="#f3c4e2"/>
+  <rect x="65" y="5" width="10" height="10" fill="#fcc5bc"/>
+<g fill="none" stroke="#1a3366" stroke-width="0.3" opacity="0.7">
   <rect x="5" y="5" width="10" height="10"/>
   <rect x="15" y="5" width="10" height="10"/>
   <rect x="25" y="5" width="10" height="10"/>

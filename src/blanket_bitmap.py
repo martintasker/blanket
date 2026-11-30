@@ -18,7 +18,6 @@ OUT = Path(__file__).resolve().parent.parent / "out"
 # SVG -> bitmap
 FILES = {
     "spectre/blanket-svg.svg": "spectre/blanket-bitmap.jpeg",
-    "spectre/blanket-4-svg.svg": "spectre/blanket-4-bitmap.jpeg",
     "diamond/blanket-svg.svg": "diamond/blanket-bitmap.jpeg",
 }
 

@@ -8,11 +8,12 @@ WHITE = (255, 255, 255)
 # through cyan, blue and magenta to red (red is 29 degrees, i.e. 389 here).
 HUES = tuple(round(142 + i * (389 - 142) / 5) % 360 for i in range(6))
 # Equal perceptual lightness and chroma (OKLCH) gives equal-looking pastels.
-PASTEL_LIGHTNESS = 0.90
-PASTEL_CHROMA = 0.05
+PASTEL_LIGHTNESS = 0.87
+PASTEL_CHROMA = 0.065
 # Colour 0: a paler, creamier yellow than colour 1.
-BASE_YELLOW = (0.97, 0.06, 100)  # OKLCH lightness, chroma, hue
-OUTLINE = "#000000"
+BASE_YELLOW = (0.95, 0.09, 100)  # OKLCH lightness, chroma, hue
+OUTLINE = "#1a3366"  # dark blue
+OUTLINE_OPACITY = 0.7
 N_COLOURS = 7
 
 # Diamond blanket: 5 colours, linearly interpolated, fill only (no outline).
@@ -21,7 +22,7 @@ DIAMOND_DARK = (0x22, 0x22, 0x66)
 DIAMOND_N_COLOURS = 5
 
 TILE_MM = 10  # 1cm
-EDGE_MM = 0.5  # 0.5mm
+EDGE_MM = 0.3  # 0.3mm
 MARGIN_MM = 5  # blank space around the swatches
 
 
@@ -85,7 +86,7 @@ def palette_svg(colours=None, outline=True):
         for i in range(len(colours))
     )
     outlines = (
-        f'<g fill="none" stroke="{OUTLINE}" stroke-width="{EDGE_MM}">\n{edges}\n</g>\n'
+        f'<g fill="none" stroke="{OUTLINE}" stroke-width="{EDGE_MM}" opacity="{OUTLINE_OPACITY}">\n{edges}\n</g>\n'
         if outline
         else ""
     )
