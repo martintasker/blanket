@@ -14,7 +14,7 @@ WIDTH_CM = 200
 HEIGHT_CM = 150
 STROKE_CM = EDGE_MM / 10
 ITERATIONS = 4  # supertile level; big enough to cover the whole grid
-PALETTE_COLOURS = (2, 3, 5, 6)  # the four palette colours used besides white
+PALETTE_COLOURS = (2, 3, 5, 6)  # the four palette colours used besides colour 0
 
 SQRT3_2 = math.sqrt(3) / 2
 
@@ -239,7 +239,7 @@ def four_colour(neighbours, skip):
 
 
 def colour_tiles(polys, orientation_colours):
-    """Palette colour per tile: 0 stays white, the rest are four-coloured."""
+    """Palette colour per tile: 0 stays as is, the rest are four-coloured."""
     white = {i for i, c in enumerate(orientation_colours) if c == 0}
     four = four_colour(adjacency(polys), white)
     return [0 if i in white else PALETTE_COLOURS[four[i]] for i in range(len(polys))]

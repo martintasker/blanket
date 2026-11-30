@@ -4,9 +4,9 @@ import math
 from pathlib import Path
 
 WHITE = (255, 255, 255)
-# Hue angles (OKLCH, degrees) for colours 1-6: six equal steps from yellow
-# through green and cyan to blue.
-HUES = (100, 128, 156, 184, 212, 240)
+# Hue angles (OKLCH, degrees) for colours 1-6: six equal steps from green
+# through cyan, blue and magenta to red (red is 29 degrees, i.e. 389 here).
+HUES = tuple(round(142 + i * (389 - 142) / 5) % 360 for i in range(6))
 # Equal perceptual lightness and chroma (OKLCH) gives equal-looking pastels.
 PASTEL_LIGHTNESS = 0.90
 PASTEL_CHROMA = 0.05

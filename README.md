@@ -16,14 +16,14 @@ Four-colouring:
 
 First the colour palette:
 
-- for fill, we use pale yellow (colour 0) plus six pastel colours (1-6) of equal perceptual lightness and chroma (OKLCH), with hues stepping evenly along one arc of the colour wheel: yellow, yellow-green, green, cyan-green, cyan, blue. (The warm and magenta/red hues are deliberately left out, for a more neutral look.)
+- for fill, we use pale yellow (colour 0) plus six pastel colours (1-6) of equal perceptual lightness and chroma (OKLCH), with hues stepping evenly along an arc of the colour wheel from green through cyan, blue and magenta to red
 - for outline, we use black
 
 Then, the SVG: we draw
 
 - the Spectre aperiodic tiling
-- using colour 0 (white) for the 30-degree-aligned tiles
-- using colours 1-6 (pastel hues) for the 60-degree-aligned tiles
+- using colour 0 (pale yellow) for the 30-degree-aligned tiles
+- using colours 1-6 (pastel hues) for the 60-degree-aligned tiles in the orientation colouring; in the four-colouring, only colours 2, 3, 5 and 6 (aqua, sky blue, pink, salmon) are used, assigned so that no two adjacent tiles share a colour
 - using black for the boundary between each tile
 - using 3cm spectre edges
 - filling a grid 200cm x 150cm
