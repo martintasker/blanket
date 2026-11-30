@@ -9,11 +9,11 @@ from pathlib import Path
 
 from palette import EDGE_MM, OUTLINE, fill_colours
 
-EDGE_CM = 3  # spectre edge length
-WIDTH_CM = 200
-HEIGHT_CM = 150
+EDGE_CM = 1  # spectre edge length
+WIDTH_CM = 100
+HEIGHT_CM = 75
 STROKE_CM = EDGE_MM / 10
-ITERATIONS = 4  # supertile level; big enough to cover the whole grid
+ITERATIONS = 5  # supertile level; big enough to cover the whole grid
 PALETTE_COLOURS = (2, 3, 5, 6)  # the four palette colours used besides colour 0
 
 SQRT3_2 = math.sqrt(3) / 2

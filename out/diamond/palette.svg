@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="40mm" viewBox="0 0 160 40">
-  <rect x="5" y="5" width="30" height="30" fill="#ddddff"/>
-  <rect x="35" y="5" width="30" height="30" fill="#aeaed9"/>
-  <rect x="65" y="5" width="30" height="30" fill="#8080b2"/>
-  <rect x="95" y="5" width="30" height="30" fill="#51518c"/>
-  <rect x="125" y="5" width="30" height="30" fill="#222266"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="60mm" height="20mm" viewBox="0 0 60 20">
+  <rect x="5" y="5" width="10" height="10" fill="#ddddff"/>
+  <rect x="15" y="5" width="10" height="10" fill="#aeaed9"/>
+  <rect x="25" y="5" width="10" height="10" fill="#8080b2"/>
+  <rect x="35" y="5" width="10" height="10" fill="#51518c"/>
+  <rect x="45" y="5" width="10" height="10" fill="#222266"/>
 </svg>

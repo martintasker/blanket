@@ -25,14 +25,14 @@ Then, the SVG: we draw
 - using colour 0 (pale yellow) for the 30-degree-aligned tiles
 - using colours 1-6 (pastel hues) for the 60-degree-aligned tiles in the orientation colouring; in the four-colouring, only colours 2, 3, 5 and 6 (aqua, sky blue, pink, salmon) are used, assigned so that no two adjacent tiles share a colour
 - using black for the boundary between each tile
-- using 3cm spectre edges
-- filling a grid 200cm x 150cm
-- using an edge thickness of 1mm
+- using 1cm spectre edges
+- filling a grid 100cm x 75cm
+- using an edge thickness of 0.5mm
 
 Finally, the bitmap:
 
 - render the SVG
-- onto a 4000x3000 canvas
+- onto a 4000x3000 canvas (40 pixels per linear cm)
 
 ## Diamond blanket
 
@@ -83,6 +83,8 @@ The bitmap step needs cairosvg (which needs the cairo library; `brew install cai
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
+
+On macOS with Homebrew, cairosvg may not find the cairo library; if it fails to import, set `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib` first (e.g. `export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib`).
 
 Then:
 

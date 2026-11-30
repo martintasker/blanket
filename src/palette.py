@@ -20,8 +20,8 @@ DIAMOND_LIGHT = (0xDD, 0xDD, 0xFF)
 DIAMOND_DARK = (0x22, 0x22, 0x66)
 DIAMOND_N_COLOURS = 5
 
-TILE_MM = 30  # 3cm
-EDGE_MM = 1  # 1mm
+TILE_MM = 10  # 1cm
+EDGE_MM = 0.5  # 0.5mm
 MARGIN_MM = 5  # blank space around the swatches
 
 
